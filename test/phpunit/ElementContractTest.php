@@ -11,6 +11,10 @@ class ElementContractTest extends TestCase {
 		$document = new HTMLDocument();
 		$types = [
 			"area" => ElementType::HTMLAreaElement,
+			"head" => ElementType::HTMLHeadElement,
+			"menu" => ElementType::HTMLMenuElement,
+			"output" => ElementType::HTMLOutputElement,
+			"p" => ElementType::HTMLParagraphElement,
 			"br" => ElementType::HTMLBRElement,
 			"dl" => ElementType::HTMLDListElement,
 			"embed" => ElementType::HTMLEmbedElement,
