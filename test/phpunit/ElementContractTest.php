@@ -58,4 +58,26 @@ class ElementContractTest extends TestCase {
 		self::assertSame("123", $element->getAttributeNS("urn:example", "code"));
 		self::assertNull($element->getAttributeNS("urn:example", "missing"));
 	}
+	public function testConnectivityAccessorMatchesNativePropertyThroughTreeChanges():void {
+		$document = new HTMLDocument();
+		$element = $document->createElement("section");
+		$child = $document->createElement("span");
+		$element->appendChild($child);
+		self::assertFalse($child->__prop_get_isConnected());
+		self::assertSame($child->isConnected, $child->__prop_get_isConnected());
+		$document->body->appendChild($element);
+		self::assertTrue($child->__prop_get_isConnected());
+		self::assertSame($child->isConnected, $child->__prop_get_isConnected());
+		$element->remove();
+		self::assertFalse($child->__prop_get_isConnected());
+	}
+
+	public function testProcessingInstructionEqualityIncludesTargetAndData():void {
+		$document = new XMLDocument("<root/>");
+		$instruction = $document->createProcessingInstruction("style", "theme=light");
+		self::assertTrue($instruction->isEqualNode($document->createProcessingInstruction("style", "theme=light")));
+		self::assertFalse($instruction->isEqualNode($document->createProcessingInstruction("style", "theme=dark")));
+		self::assertFalse($instruction->isEqualNode($document->createProcessingInstruction("other", "theme=light")));
+	}
+
 }
